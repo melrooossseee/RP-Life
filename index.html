@@ -194,8 +194,8 @@
 
         /* ---------- ANIMATIONS ---------- */
         #fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 23; overflow: hidden; } .fx { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .fx-title { --k: var(--go-2); background: var(--k); color: #fff; font-family: var(--display); font-weight: 600; font-size: 27px; line-height: 1.1; padding: 9px 24px; border-radius: 99px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.45); } .fx-malus .fx-title, .fx-mine .fx-title { --k: #b3261d; } .fx-drop .fx-title { --k: #55607f; } .fx-eph .fx-title { --k: #1b2250; } .fx-bet .fx-title { --k: #8f1d3c; }
-        .fx-card { border-radius: 15px; } .fx-card .card { zoom: 1.18; } .fx-bonus .fx-card { box-shadow: 0 0 0 6px #4be39c, 0 0 50px 12px rgba(75,227,156,.65); } .fx-malus .fx-card, .fx-mine .fx-card { box-shadow: 0 0 0 6px #ff5a4d, 0 0 54px 14px rgba(255,90,77,.75); } .fx-drop .fx-card { box-shadow: 0 0 0 5px #cfd6e0, 0 14px 30px rgba(0,0,0,.5); } .fx-drop .card .art { filter: grayscale(.6); } .fx-eph .fx-card, .fx-bet .fx-card { box-shadow: 0 0 0 6px var(--sun), 0 0 50px 12px rgba(255,201,51,.6); }
+        .fx-title { --k: var(--go-2); background: var(--k); color: #fff; font-family: var(--display); font-weight: 600; font-size: 27px; line-height: 1.1; padding: 9px 24px; border-radius: 99px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.45); } .fx-malus .fx-title, .fx-mine .fx-title { --k: #b3261d; } .fx-drop .fx-title, .fx-take .fx-title { --k: #55607f; } .fx-eph .fx-title { --k: #1b2250; } .fx-bet .fx-title { --k: #8f1d3c; }
+        .fx-card { border-radius: 15px; } .fx-card .card { zoom: 1.18; } .fx-bonus .fx-card { box-shadow: 0 0 0 6px #4be39c, 0 0 50px 12px rgba(75,227,156,.65); } .fx-malus .fx-card, .fx-mine .fx-card { box-shadow: 0 0 0 6px #ff5a4d, 0 0 54px 14px rgba(255,90,77,.75); } .fx-drop .fx-card, .fx-take .fx-card { box-shadow: 0 0 0 5px #cfd6e0, 0 14px 30px rgba(0,0,0,.5); } .fx-drop .card .art { filter: grayscale(.6); } .fx-eph .fx-card, .fx-bet .fx-card { box-shadow: 0 0 0 6px var(--sun), 0 0 50px 12px rgba(255,201,51,.6); }
         .fx-plus { position: absolute; left: 0; top: 0; font-family: var(--display); font-weight: 700; font-size: 44px; color: #fff; text-shadow: 0 3px 0 #0e7a4b, 0 0 12px rgba(0,0,0,.6); display: flex; gap: 5px; align-items: center; }
 
         /* ---------- CARTES D'UN JOUEUR ---------- */
@@ -414,9 +414,9 @@
             <div class="panel rules">
                 <h3>Règles, pouvoirs et combos</h3>
                 <div class="g">
-                    <div style="--k:var(--go-2)"><strong>Ton tour</strong>Pioche une carte, puis joue ou défausse. Ou prends la dernière carte de la défausse, à condition de la jouer aussitôt. Fin de partie quand la pioche est vide.</div>
+                    <div style="--k:var(--go-2)"><strong>Ton tour</strong>Pioche une carte, puis joue ou défausse. Ou prends la dernière carte de la défausse, sauf si c’est la tienne. Fin de partie quand la pioche est vide.</div>
                     <div style="--k:var(--pro)"><strong>Vie pro</strong>Études, puis un métier, puis des salaires. Un métier bloque les études, sauf pour les intérimaires. Démissionner coûte ton tour, sauf pour eux.</div>
-                    <div style="--k:var(--perso)"><strong>Vie perso</strong>5 flirts maximum, puis mariage et enfants. Un flirt au même endroit que le dernier flirt d’un adversaire le lui vole.</div>
+                    <div style="--k:var(--perso)"><strong>Vie perso</strong>Les flirts vont par paires : qui pose le 2e d’un endroit récupère le 1er. Il faut une paire pour se marier, puis viennent les enfants.</div>
                     <div style="--k:var(--acq)"><strong>Acquisitions</strong>Payées avec tes liasses : le jeu choisit le paiement le plus juste. Un salaire dépensé garde son Smile et échappe à l’Impôt.</div>
                     <div style="--k:var(--malus)"><strong>Malus</strong>Clique sur un adversaire entouré de violet. Son étiquette explique pourquoi il est protégé.</div>
                     <div style="--k:var(--special)"><strong>Casino</strong>Deux joueurs misent un salaire de leur main. Même niveau : le 2e gagne tout. Sinon, c’est le 1er.</div>
@@ -525,9 +525,9 @@
             // 2. PERSO (40)
             ['Au bar', 'Sur Internet', 'Au restaurant', 'Au cinéma', 'Au théâtre', 'Au camping', 'À l’hôtel', 'En boîte', 'Au zoo', 'Au parc'].forEach(place => {
                 const kid = ['Au camping', 'À l’hôtel'].includes(place);
-                add({ ...V, type: 'flirt', name: place, place, smiles: 1, allowsChild: kid, short: kid ? 'Flirt, enfant possible' : 'Flirt', cond: 'Être célibataire (5 flirts maximum), ou en plein adultère.', effectText: `Si le dernier flirt d’un adversaire est au même endroit, tu le lui voles.${kid ? ' Tant que ce flirt est le dernier posé, tu peux avoir un enfant sans être marié(e).' : ''}` }, 2);
+                add({ ...V, type: 'flirt', name: place, place, smiles: 1, allowsChild: kid, short: kid ? 'Flirt, enfant possible' : 'Flirt', cond: 'Être célibataire (5 flirts maximum), ou en plein adultère.', effectText: `Les flirts vont par paires : si un adversaire non marié a posé l’autre, tu le récupères. Il faut une paire pour se marier.${kid ? ' Tant que ce flirt est le dernier posé, tu peux avoir un enfant sans être marié(e).' : ''}` }, 2);
             });
-            add({ ...V, type: 'marriage', name: 'Mariage', smiles: 3, short: 'Il faut 1 flirt', cond: 'Être célibataire avec au moins 1 flirt.', effectText: 'Permet d’avoir des enfants et divise le prix des maisons par deux. Plus de flirts, sauf adultère.' }, 7);
+            add({ ...V, type: 'marriage', name: 'Mariage', smiles: 3, short: 'Il faut 1 paire de flirts', cond: 'Être célibataire, avec une paire de flirts (deux fois le même endroit).', effectText: 'Permet d’avoir des enfants et divise le prix des maisons par deux. Plus de flirts, sauf adultère.' }, 7);
             add({ ...V, type: 'adultery', name: 'Adultère', smiles: 1, short: 'Flirte en étant marié(e)', cond: 'Être marié(e).', effectText: 'Flirts illimités malgré le mariage. Mais si on t’inflige un Divorce, tu perds aussi tes enfants.' }, 3);
             ['Léo', 'Zoé', 'Tom', 'Lina', 'Noé', 'Jade', 'Hugo', 'Rose', 'Malo', 'Nina'].forEach((n, kid) => add({ ...V, type: 'child', name: 'Enfant', kid, gender: kid % 2 ? 'f' : 'm', smiles: 2, short: `Bienvenue, ${n} !`, cond: 'Être marié(e), ou avoir un dernier flirt au camping ou à l’hôtel (1 enfant maximum dans ce cas).', effectText: 'Agrandit la famille.' }));
 
@@ -576,7 +576,7 @@
                 job('pretre', 'Prêtre', 2, 1, '', 'Enfants sans mariage', 'Ne peut pas se marier, mais peut flirter et avoir des enfants, même en cas de Stérilité.');
                 job('proxenete', 'Proxénète', 0, 3, '', 'Maison close à ½ prix', 'Maison close à moitié prix. Chassé par le Policier.', { outlaw: true });
                 // Flirts (6), mariages forcés (2), enfants (2)
-                [['Plan cul', 'Sans lendemain, mais pas sans Smile.'], ['Coup d’un soir', 'Prénom inconnu.'], ['Texto à l’ex', '« Tu dors ? » à 3 h du matin.']].forEach(([name, t]) => add({ ...T, type: 'flirt', name, place: name, smiles: 1, short: 'Flirt', cond: 'Comme un flirt classique.', effectText: `${t} Vole le dernier flirt d’un adversaire s’il est identique.` }, 2));
+                [['Plan cul', 'Sans lendemain, mais pas sans Smile.'], ['Coup d’un soir', 'Prénom inconnu.'], ['Texto à l’ex', '« Tu dors ? » à 3 h du matin.']].forEach(([name, t]) => add({ ...T, type: 'flirt', name, place: name, smiles: 1, short: 'Flirt', cond: 'Comme un flirt classique.', effectText: `${t} Si un adversaire non marié a posé le même, tu le récupères et la paire est réunie.` }, 2));
                 add({ ...T, type: 'marriage', name: 'Mariage forcé', smiles: 3, free: true, short: 'Aucun flirt requis', cond: 'Être célibataire. Aucun flirt requis.', effectText: 'Mêmes propriétés qu’un mariage classique.' }, 2);
                 ['m', 'f'].forEach(gender => add({ ...T, type: 'child', name: 'Enfant terrible', gender, smiles: 2, short: 'Un petit démon', cond: 'Comme un enfant classique.', effectText: 'Mignon, de loin.' }));
                 // Argent sale (5)
@@ -662,7 +662,7 @@
                 pot('p_wisdom', 'Potion de savoir', 3, 'Études doublées', 'Ton niveau d’études est multiplié par deux.', true);
                 pot('p_rebirth', 'Potion de résurrection', 2, 'Reprend un hors-jeu', 'Récupère un animal ou un enfant hors du jeu et pose-le sans condition.');
                 pot('p_luck', 'Potion de chance', 2, 'Choisis 1 carte sur 10', 'Regarde les 10 prochaines cartes de la pioche, gardes-en une et rejoue.');
-                pot('p_honor', 'Potion d’excellence', 2, 'Grand prix pour tous', 'Avec n’importe quel métier, tu peux poser le Grand prix d’excellence.', true);
+                pot('p_honor', 'Potion d’excellence', 2, 'Grand prix pour tous', 'Avec n’importe quel métier, tu peux poser le Grand prix d’excellence et en profiter, tant que la potion fait effet.', true);
                 // Maléfices (10)
                 const hex = (effect, name, short, effectText) => add({ ...F, type: 'malus', curse: true, effect, name, short, duration: 'Permanent', cond: 'Tout adversaire, sauf l’Ange.', effectText });
                 hex('h_taxed', 'Casburnas', 'Impôt même sans métier', 'La cible peut subir Impôt et Burn-out même sans travailler.');
@@ -690,7 +690,12 @@
             if (ratio === 1) return shuffle(pool);
             const groups = {};
             shuffle(pool).forEach(c => (groups[c.ext + c.type + (c.kind || '')] ??= []).push(c));
-            return shuffle(Object.values(groups).flatMap(g => g.slice(0, Math.max(1, Math.round(g.length * ratio)))));
+            return shuffle(Object.values(groups).flatMap(g => {
+                const n = Math.max(1, Math.round(g.length * ratio));
+                if (g[0].type !== 'flirt') return g.slice(0, n);
+                const places = shuffle([...new Set(g.map(c => c.place))]).slice(0, Math.max(1, Math.round(n / 2)));
+                return g.filter(c => places.includes(c.place));
+            }));
         }
 
         // ==================== QUESTIONS SUR UN JOUEUR ====================
@@ -717,8 +722,10 @@
         // Anarchie : Bandit, Gourou, Proxénète et Dealer tous en poste
         const OUTLAWS = ['bandit', 'gourou', 'proxenete', 'dealer'];
         const inAnarchy = p => OUTLAWS.includes(getJob(p)?.key) && OUTLAWS.every(k => jobInPlay(k));
-        const maxSalary = p => { const j = getJob(p); return !j ? 0 : inAnarchy(p) || p.acq.some(c => c.key === 'grandprix' && !c.used) ? 4 : Math.min(4, j.maxSalary + (has(p, 'couch') ? 1 : 0)); };
+        const maxSalary = p => { const j = getJob(p); return !j ? 0 : inAnarchy(p) || p.acq.some(c => c.key === 'grandprix' && !c.used) && (j.trophy || mag(p, 'p_honor')) ? 4 : Math.min(4, j.maxSalary + (has(p, 'couch') ? 1 : 0)); };
         const handSize = p => Math.max(2, (perkKey(p) === 'chercheur' ? 6 : 5) - (p.smallerHand || 0));
+        // Deux flirts au même endroit : il en faut une paire pour se marier
+        const hasPair = p => { const seen = new Set(); return getFlirts(p).some(f => seen.has(f.place) || !seen.add(f.place)); };
         const jobInPlay = key => state.players.find(p => getJob(p)?.key === key);
         const onDuty = key => state.players.find(p => perkKey(p) === key);
         const hasUnicornCombo = p => p.acq.some(c => c.name === 'Licorne') && p.acq.some(c => c.effect === 'rainbow') && p.acq.some(c => c.effect === 'star');
@@ -832,7 +839,7 @@
             const p = me();
             // Sécurité : une main entamée par une autre carte est complétée avant de jouer
             if (!p.skipTurns) { if (!p.hand.length) p.bleeding = false; if (!p.bleeding) refill(p, handSize(p)); }
-            Object.assign(state, { phase: p.bleeding || suffers(p, 'h_blind') ? 'ACTION' : 'DRAW', fresh: true, riverAsked: false, moon: null, drawn: null, kind: null, plays: 1, rainbow: false, target: null, handHidden: state.privacyEnabled });
+            Object.assign(state, { phase: p.bleeding || suffers(p, 'h_blind') ? 'ACTION' : 'DRAW', fresh: true, riverAsked: false, taken: null, moon: null, drawn: null, kind: null, plays: 1, rainbow: false, target: null, handHidden: state.privacyEnabled });
             renderGame();
             if (!state.privacyEnabled) { if (p.skipTurns > 0) processSkip(p); else turnStart(p); return; }
             $('turn-panel').style.setProperty('--p', p.color);
@@ -908,14 +915,15 @@
             state.phase = 'ACTION';
             renderGame();
         }
-        // La carte du dessus se prend seulement pour être jouée aussitôt, et jamais si on l'a défaussée soi-même
+        // La carte du dessus va en main, à la place de la pioche. Jamais celle qu'on a défaussée soi-même,
+        // et on ne peut pas la redéfausser dans le même tour.
         function discardTopCheck() {
             const c = state.discard[state.discard.length - 1];
             if (!c) return { ok: false, reason: 'La défausse est vide.' };
             if (suffers(me(), 'amputation')) return { ok: false, reason: 'Amputation : tu ne peux plus prendre dans la défausse.' };
             if (c.by === me().id) return { ok: false, reason: 'Tu ne peux pas reprendre ta propre carte.' };
-            const chk = playable(me(), c);
-            return chk.ok ? chk : { ok: false, reason: `Injouable tout de suite : ${chk.reason}` };
+            if (c.type === 'eph' || c.effect === 'mine') return { ok: false, reason: `${c.name} ne se reprend pas dans la défausse.` };
+            return { ok: true };
         }
         const canTakeDiscard = () => state.phase === 'DRAW' || (state.phase === 'ACTION' && state.fresh && !me().bleeding && suffers(me(), 'h_blind'));
         function drawFromDiscard() {
@@ -924,14 +932,16 @@
             if (!chk.ok) return warn(chk.reason, 'rose');
             const c = state.discard.pop(), p = me();
             addLog(`${p.name} prend ${c.name} dans la défausse.`);
-            if (c.type === 'malus' && !c.global) return aimMalus(p, c, () => { state.discard.push(c); state.phase = suffers(p, 'h_blind') ? 'ACTION' : 'DRAW'; state.fresh = true; });
-            execute(p, c);
+            showFx('take', c, p.id);
+            p.hand.push(c);
+            Object.assign(state, { phase: 'ACTION', fresh: false, drawn: null, taken: c.uid });
+            renderGame();
         }
         function discardCard(i) {
             if (state.phase !== 'ACTION') return warn('Pioche d’abord !');
             const p = me();
             if (state.moon === 'place') return warn('Pleine lune : tu as déjà posé, tu ne peux plus défausser.', 'rose');
-            if (!canDrop(p, p.hand[i])) return warn('La Sextape reste coincée dans ta main.', 'rose');
+            if (!canDrop(p, p.hand[i])) return warn(p.hand[i].uid === state.taken ? 'Tu viens de prendre cette carte dans la défausse : joue-la ou garde-la.' : 'La Sextape reste coincée dans ta main.');
             const [c] = p.hand.splice(i, 1);
             toDiscard(c, p.id);
             addLog(`${p.name} défausse ${c.name}.`);
@@ -939,7 +949,7 @@
             state.kind = 'drop';
             done();
         }
-        const canDrop = (p, c) => c.effect !== 'sextape' || p.bleeding;
+        const canDrop = (p, c) => c.uid !== state.taken && (c.effect !== 'sextape' || p.bleeding);
         function finishTurn() { endTurn(); }
 
         // --- Décisions à la place de la pioche ---
@@ -988,7 +998,7 @@
                 case 'marriage':
                     if (perk === 'pretre') return NO('Un prêtre ne se marie pas');
                     if (getMarriages(p).length >= (has(p, 'polygamy') ? 2 : 1)) return NO('Déjà marié(e)');
-                    return c.free || getFlirts(p).length ? OK : NO('Il faut 1 flirt');
+                    return c.free || hasPair(p) ? OK : NO('Il faut 1 paire de flirts');
                 case 'adultery':
                     return !isMarried(p) ? NO('Il faut être marié(e)') : getAffair(p) ? NO('Adultère déjà en cours') : OK;
                 case 'child':
@@ -1118,13 +1128,15 @@
                 case 'salary': p.pro.push(c); return done();
                 case 'flirt': {
                     const affair = isMarried(p);
+                    // Celui qui pose le 2e flirt d'un endroit réunit la paire (sauf flirt caché par un mariage ou protégé)
                     if (c.place) others(p).forEach(o => {
-                        const f = topFlirt(o);
-                        if (f?.place !== c.place || f.safe) return;
-                        drop(o.perso, f); delete f.affair; if (affair) f.affair = true;
-                        p.perso.push(f);
-                        showToast(`Flirt « ${f.name} » volé à ${o.name} !`);
-                        addLog(`${p.name} vole un flirt à ${o.name}.`);
+                        const open = f => f.place === c.place && !f.safe && !f.orgy && (!isMarried(o) || (getAffair(o) && f.affair));
+                        getFlirts(o).filter(open).forEach(f => {
+                            drop(o.perso, f); delete f.affair; delete f.hadKid; if (affair) f.affair = true;
+                            p.perso.push(f);
+                            showToast(`Paire réunie : ${p.name} récupère « ${f.name} » chez ${o.name} !`);
+                            addLog(`${p.name} réunit la paire « ${f.name} » grâce au flirt de ${o.name}.`);
+                        });
                     });
                     if (affair) c.affair = true;
                     p.perso.push(c);
@@ -1179,6 +1191,7 @@
             renderGame();
             ask({ title: 'Choisis une carte de la défausse', text: 'Elle est jouée aussitôt.', cards, pick: x => {
                 drop(state.discard, x);
+                if (x.type === 'eph') { setEphemeris(x); showFx('eph', x, p.id); return done(); }
                 if (x.type === 'malus' && !x.global) return aimMalus(p, x, null);
                 execute(p, x);
             }, buttons: optional ? [['Ne rien prendre', done]] : [] });
@@ -1453,8 +1466,8 @@
 
         // --- Éphémérides ---
         function setEphemeris(c) {
-            if (state.eph) toDiscard(state.eph);
-            state.river.splice(0).forEach(x => toDiscard(x));
+            // Rangées sous la défausse, pour ne pas recouvrir la dernière carte jetée
+            [state.eph, ...state.river.splice(0)].filter(Boolean).forEach(x => { toDiscard(x); state.discard.unshift(state.discard.pop()); });
             state.eph = c;
             if (c.effect === 'blue') fillRiver();
             addLog(`${c.name} : ${EPH_HINT[c.effect]}.`);
@@ -2030,7 +2043,7 @@
             const list = [], phase = state.phase, add = (label, fn, cls = 'resign') => list.push([label, fn, cls]);
             if (phase === 'ACTION') {
                 const stuck = !p.hand.some(c => handCheck(p, c).ok || canBet(c) || (state.moon !== 'place' && canDrop(p, c)));
-                if (state.rainbow || state.moon || stuck) add('Finir mon tour', 'finishTurn', 'power wide');
+                if (state.rainbow || state.moon || stuck) add(state.moon ? 'Finir et piocher' : 'Finir mon tour', 'finishTurn', 'power wide');
                 if (state.drawn && ephIs('equinox') && state.fresh && p.hand.includes(state.drawn)) add('Troquer ma pioche', 'swapDrawn', 'power wide');
             }
             if (phase === 'DRAW' || ((p.bleeding || suffers(p, 'h_blind')) && state.fresh && phase === 'ACTION')) {
@@ -2048,7 +2061,7 @@
             return {
                 take, acts: turnActions(p),
                 hand: p.hand.map(c => { const k = handCheck(p, c); return [k.ok, k.reason || '', !!canBet(c) && !state.moon, !(state.rainbow || state.moon === 'place' || !canDrop(p, c))]; }),
-                title: phase === 'DRAW' ? (take ? 'Pioche, ou joue la carte de la défausse' : 'Pioche une carte') : phase === 'TARGET' ? state.target.label : state.moon ? (state.moon === 'place' ? 'Pleine lune : pose encore, ou finis' : 'Lune rouge : défausse encore, ou finis') : suffers(p, 'h_blind') ? 'Aveuglement : joue avant de piocher' : state.rainbow ? `Arc-en-ciel : encore ${plural(state.plays, 'carte')}` : p.bleeding ? 'Hémorragie : joue sans piocher' : 'Joue ou défausse une carte'
+                title: phase === 'DRAW' ? (take ? 'Pioche, ou prends la carte de la défausse' : 'Pioche une carte') : phase === 'TARGET' ? state.target.label : state.moon ? (state.moon === 'place' ? 'Pleine lune : pose encore, ou finis' : 'Lune rouge : défausse encore, ou finis') : suffers(p, 'h_blind') ? 'Aveuglement : joue ou défausse, tu piocheras après' : state.rainbow ? `Arc-en-ciel : encore ${plural(state.plays, 'carte')}` : p.bleeding ? 'Hémorragie : joue sans piocher' : 'Joue ou défausse une carte'
             };
         }
 
@@ -2168,7 +2181,7 @@
             $('board-shape-hint').textContent = setupPlayerCount === 5 ? 'Plateau à 5 bords' : setupPlayerCount === 6 ? 'Plateau à 6 bords' : 'Plateau à 4 bords';
             $('player-names-container').innerHTML = Array.from({ length: setupPlayerCount }, (_, i) => `<label><span class="ava" style="background:${AVATAR_COLORS[i]}">${i + 1}</span><input type="text" maxlength="11" aria-label="Prénom du joueur ${i + 1}" value="${esc(setupNames[i] || DEFAULT_NAMES[i])}" oninput="setupNames[${i}] = this.value"></label>`).join('');
             updateDeckLabels();
-            const demo = [{ name:'Astronaute', category:'pro', smiles:2, type:'job', reqStudy:6, maxSalary:4, perk:'Reprend 1 carte' }, { name:'Licorne', category:'acq', smiles:3, type:'acq', short:'Gratuit, avec combo' }, { name:'Mariage', category:'perso', smiles:3, type:'marriage', short:'Il faut 1 flirt' }];
+            const demo = [{ name:'Astronaute', category:'pro', smiles:2, type:'job', reqStudy:6, maxSalary:4, perk:'Reprend 1 carte' }, { name:'Licorne', category:'acq', smiles:3, type:'acq', short:'Gratuit, avec combo' }, { name:'Mariage', category:'perso', smiles:3, type:'marriage', short:'Il faut 1 paire de flirts' }];
             $('setup-cards').innerHTML = demo.map(c => cardHTML(c, { info: false })).join('');
         }
 
@@ -2256,7 +2269,7 @@
         // ==================== MULTIJOUEUR EN LIGNE ====================
         // Connexion directe entre navigateurs (WebRTC, via PeerJS). Le créateur du salon fait tourner la partie ;
         // les invités envoient leurs actions et ne reçoivent que ce qu'ils ont le droit de voir.
-        const BUILD = 'fba13f68', ROOM_PREFIX = 'table-cartes-9q4-', SAVE_KEY = 'table-salon', SILENCE = 30000;
+        const BUILD = '7293e589', ROOM_PREFIX = 'table-cartes-9q4-', SAVE_KEY = 'table-salon', SILENCE = 30000;
         const store = { get: (s, k) => { try { return JSON.parse(s().getItem(k)); } catch { return null; } }, set: (s, k, v) => { try { s().setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } }, del: (s, k) => { try { s().removeItem(k); } catch { /* idem */ } } };
         const LS = () => localStorage, SS = () => sessionStorage;
         const net = { on: false, host: false, seat: 0, code: '', peer: null, conn: null, players: [], toasts: [], fx: [], actor: null, playing: false, lastTurn: null, timer: null };
@@ -2603,17 +2616,17 @@
             const c = uid == null ? null : cardCatalog[uid];
             if (uid != null && !c) return;
             const toMe = net.on && to === net.seat, byMe = net.on && from === net.seat, who = shortName(from);
-            const title = kind === 'drop' ? `${who} défausse` : kind === 'bet' ? `${who} mise au Casino` : kind === 'eph' ? `${who} pioche une éphéméride` : kind === 'mine' ? `${who} saute sur une mine !`
+            const title = kind === 'drop' ? `${who} défausse` : kind === 'take' ? `${who} prend dans la défausse` : kind === 'bet' ? `${who} mise au Casino` : kind === 'eph' ? `${who} pioche une éphéméride` : kind === 'mine' ? `${who} saute sur une mine !`
                 : kind === 'malus' ? (to == null ? `${who} attaque toute la table` : `${who} ${c.curse ? (toMe ? 'te maudit !' : `maudit ${shortName(to)}`) : toMe ? 't’attaque !' : `attaque ${shortName(to)}`}`)
                 : c.type === 'special' ? `${who} joue` : ['acq', 'award'].includes(c.type) ? `${who} obtient` : `${who} pose`;
             const box = document.createElement('div');
             box.className = `fx fx-${kind}`;
             box.innerHTML = `<div class="fx-title">${title}</div><div class="fx-card">${c ? cardHTML(c, { info: false }) : BACK}</div>`;
             $('fx-layer').appendChild(box);
-            const start = kind === 'eph' || kind === 'mine' ? stagePoint($('deck-pile')) : playerPoint(from, 'hand')[0];
+            const start = kind === 'take' ? stagePoint($('discard-pile-slot')) : kind === 'eph' || kind === 'mine' ? stagePoint($('deck-pile')) : playerPoint(from, 'hand')[0];
             const [end, endEl] = kind === 'drop' || kind === 'mine' ? [stagePoint($('discard-pile-slot')), null] : kind === 'eph' ? [stagePoint($('eph-pill')), null] : kind === 'malus' && to != null ? playerPoint(to, 'malus') : playerPoint(from);
             // Plus rapide pour celui qui vient de jouer, et quand plusieurs cartes attendent
-            const hold = (byMe ? 500 : kind === 'drop' ? 900 : kind === 'malus' ? 1700 : 1300) / (1 + fx.queue.length * 0.5), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const hold = (byMe ? 500 : ['drop', 'take'].includes(kind) ? 900 : kind === 'malus' ? 1700 : 1300) / (1 + fx.queue.length * 0.5), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const at = ([x, y], k) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${k})`, mid = [800, 262];
             const wait = a => a.finished.catch(() => {});
             await wait(box.animate(calm ? [{ transform: at(mid, 1), opacity: 0 }, { transform: at(mid, 1), opacity: 1 }] : [{ transform: at(start, .3), opacity: .3 }, { transform: at(mid, 1.06), opacity: 1, offset: .8 }, { transform: at(mid, 1), opacity: 1 }], { duration: 340, easing: 'ease-out', fill: 'forwards' }));
